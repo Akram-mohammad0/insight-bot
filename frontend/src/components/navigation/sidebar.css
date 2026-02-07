@@ -1,0 +1,188 @@
+/* =====================================================
+   NAVBAR — LETTERBOXD MASTHEAD
+===================================================== */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  height: 56px;
+  padding: 0 1.6rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: #16181a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* =====================================================
+   LOGO — WORDMARK ONLY
+===================================================== */
+
+.logo {
+  cursor: pointer;
+  user-select: none;
+}
+
+.logo-text {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  color: var(--accent);
+}
+
+/* =====================================================
+   NAV RIGHT — TEXT LINKS + MENU ICON
+===================================================== */
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+/* Text links */
+.navbar button {
+  background: none;
+  border: none;
+
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 0.8rem;
+
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  color: #ededed;
+  cursor: pointer;
+  padding: 0;
+
+  opacity: 0.85;
+}
+
+.navbar button:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* =====================================================
+   MENU TOGGLE — TWO LINES → CROSS
+===================================================== */
+
+.menu-wrapper {
+  position: relative;
+}
+
+/* Icon button */
+.menu-toggle {
+  width: 18px;
+  height: 14px;
+
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* Lines */
+.menu-toggle::before,
+.menu-toggle::after {
+  content: "";
+  position: absolute;
+  left: 0;
+
+  width: 18px;
+  height: 2px;
+  background: #ededed;
+
+  transition: transform 0.25s ease, top 0.25s ease;
+}
+
+/* Default state — two horizontal lines */
+.menu-toggle::before {
+  top: 2px;
+}
+
+.menu-toggle::after {
+  top: 10px;
+}
+
+/* Open state — cross */
+.menu-toggle.open::before {
+  top: 6px;
+  transform: rotate(45deg);
+}
+
+.menu-toggle.open::after {
+  top: 6px;
+  transform: rotate(-45deg);
+}
+
+/* =====================================================
+   DROPDOWN — LETTERBOXD SIMPLE
+===================================================== */
+
+.dropdown {
+  position: absolute;
+  top: 130%;
+  right: 0;
+
+  min-width: 160px;
+  background: #1a1c1f;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.menu-wrapper.open .dropdown {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.dropdown span {
+  display: block;
+  padding: 0.6rem 1rem;
+
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 0.8rem;
+
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  color: #ededed;
+  cursor: pointer;
+}
+
+.dropdown span:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 640px) {
+  .navbar {
+    padding: 0 1.2rem;
+  }
+
+  .logo-text {
+    font-size: 1.1rem;
+  }
+
+  .nav-right {
+    gap: 0.9rem;
+  }
+}

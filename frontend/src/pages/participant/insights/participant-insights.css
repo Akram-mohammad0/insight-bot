@@ -1,0 +1,203 @@
+/* =====================================================
+   INSIGHTS — PRODUCTION FINAL (HARDENED)
+===================================================== */
+
+/* =========================
+   TOKEN BRIDGE
+========================= */
+
+:root {
+  --accent: var(--live-accent-primary, #6366f1);
+  --text-main: var(--live-color-text-main, #ffffff);
+  --text-muted: var(--live-color-text-muted, #9ca3af);
+}
+
+/* =========================
+   PAGE WRAPPER
+========================= */
+
+.insights-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.2rem;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.insights-header h1 {
+  color: var(--text-main);
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.insights-header .sub {
+  color: #cbd5f5;
+  margin-top: 0.4rem;
+  margin-bottom: 2rem;
+  max-width: 600px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* =========================
+   MEETING CONTEXT
+========================= */
+
+.meeting-context {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+
+  margin-bottom: 2.4rem;
+  padding: 1rem 1.2rem;
+
+  border-radius: 14px;
+  background: linear-gradient(180deg,
+      rgba(99, 102, 241, 0.18),
+      rgba(99, 102, 241, 0.06));
+
+  border: 1px solid rgba(124, 124, 255, 0.35);
+}
+
+/* =========================
+   EXPORT LINK (BUTTON SAFE)
+========================= */
+
+.export-link {
+  appearance: none;
+  background: transparent;
+  border: 1px solid rgba(124, 124, 255, 0.45);
+  color: #c7d2fe;
+
+  padding: 0.4rem 0.9rem;
+  border-radius: 10px;
+
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.export-link:hover:not(:disabled) {
+  background: rgba(124, 124, 255, 0.18);
+  color: var(--text-main);
+  transform: translateY(-1px);
+}
+
+.export-link:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.export-link:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 2px;
+}
+
+/* =========================
+   INSIGHT SECTIONS
+========================= */
+
+.insight-section {
+  margin-bottom: 2.8rem;
+}
+
+.insight-section h2 {
+  color: var(--text-main);
+  margin-bottom: 0.9rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* =========================
+   TEXT SAFETY
+========================= */
+
+.insight-section p,
+.insight-section li {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   LIST INSIGHTS
+========================= */
+
+.insight-section ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.insight-section li {
+  position: relative;
+  padding-left: 1.2rem;
+  margin-bottom: 0.6rem;
+
+  color: #cbd5f5;
+  line-height: 1.6;
+}
+
+.insight-section li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #a5b4fc;
+  font-weight: bold;
+}
+
+/* =========================
+   EMPTY STATES
+========================= */
+
+.empty-text,
+.empty-state {
+  margin-top: 2rem;
+  padding: 2rem;
+
+  text-align: center;
+
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 640px) {
+  .meeting-context {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .export-link {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    transform: none !important;
+  }
+}

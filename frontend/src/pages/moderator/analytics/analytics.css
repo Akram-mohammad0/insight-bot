@@ -1,0 +1,146 @@
+.analytics-page {
+    padding: 2rem 3rem;
+    background: var(--bg-surface);
+    min-height: 100vh;
+    color: var(--text-main);
+    animation: fadeIn 0.5s ease;
+}
+
+.analytics-header {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.btn-back {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-soft);
+    color: var(--text-muted);
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-back:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.header-text h1 {
+    font-size: 2rem;
+    margin-bottom: 0.2rem;
+}
+
+.header-text p {
+    color: var(--text-muted);
+}
+
+.analytics-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 1200px;
+}
+
+.stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.analytics-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 1.5rem;
+}
+
+.analytics-card.stat {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.analytics-card.stat svg {
+    font-size: 2rem;
+    color: var(--accent-primary);
+    background: var(--accent-soft);
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-info .label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    letter-spacing: 0.5px;
+}
+
+.stat-info .value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+.chart-row {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 1.5rem;
+}
+
+.chart-container h3 {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.chart-wrapper {
+    height: 300px;
+    position: relative;
+}
+
+.chart-wrapper.doughnut {
+    height: 250px;
+}
+
+.analytics-loading,
+.analytics-error {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-size: 1.2rem;
+    color: var(--text-muted);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 900px) {
+
+    .stat-row,
+    .chart-row {
+        grid-template-columns: 1fr;
+    }
+}

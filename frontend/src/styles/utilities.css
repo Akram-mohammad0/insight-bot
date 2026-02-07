@@ -1,0 +1,99 @@
+/* ============================================================
+   UTILITY CLASSES — PREMIUM SYSTEM
+   Minimal • Predictable • AI-SaaS Grade
+============================================================ */
+
+/* =========================
+   TEXT ALIGNMENT
+========================= */
+
+.text-left   { text-align: left; }
+.text-center { text-align: center; }
+.text-right  { text-align: right; }
+
+/* =========================
+   SPACING — MARGIN TOP
+========================= */
+
+.mt-xs { margin-top: 0.25rem; }
+.mt-sm { margin-top: 0.5rem; }
+.mt-md { margin-top: 1rem; }
+.mt-lg { margin-top: 1.75rem; }
+.mt-xl { margin-top: 2.5rem; }
+
+/* =========================
+   SPACING — MARGIN BOTTOM
+========================= */
+
+.mb-xs { margin-bottom: 0.25rem; }
+.mb-sm { margin-bottom: 0.5rem; }
+.mb-md { margin-bottom: 1rem; }
+.mb-lg { margin-bottom: 1.75rem; }
+.mb-xl { margin-bottom: 2.5rem; }
+
+/* =========================
+   VISIBILITY
+========================= */
+
+.hidden {
+  display: none !important;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+/* =========================
+   RADIUS
+========================= */
+
+.rounded-sm {
+  border-radius: var(--radius-sm);
+}
+
+.rounded {
+  border-radius: var(--radius-md);
+}
+
+.rounded-lg {
+  border-radius: var(--radius-lg);
+}
+
+/* =========================
+   SHADOWS (NO GLOW)
+========================= */
+
+.shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+.shadow-strong {
+  box-shadow: var(--shadow-strong);
+}
+
+/* =========================
+   LAYOUT HELPERS
+========================= */
+
+.centered {
+  display: grid;
+  place-items: center;
+}
+
+.inline-center {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* =========================
+   INTERACTION
+========================= */
+
+.pointer {
+  cursor: pointer;
+}
+
+.no-select {
+  user-select: none;
+}

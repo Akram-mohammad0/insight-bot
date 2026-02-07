@@ -1,0 +1,118 @@
+/* ============================================================
+   MODERATOR LAYOUT — STRUCTURAL CANVAS
+   Dark Navigation • Light Charcoal Workspace
+============================================================ */
+
+/* =========================
+   ROOT LAYOUT
+========================= */
+
+.moderator-layout {
+  height: 100vh;
+  display: flex;
+
+  /* Remove blue, align with product */
+  background: #0b0f14;
+
+  overflow: hidden; /* prevent body scroll */
+}
+
+/* =========================
+   SIDEBAR WRAPPER (FIXED)
+========================= */
+
+.moderator-sidebar-wrapper {
+  width: 272px; /* match final sidebar width */
+  height: 100vh;
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #0b0f14; /* same as sidebar */
+  overflow: hidden;
+}
+
+/* Sidebar itself scrolls if needed */
+.moderator-sidebar-wrapper > * {
+  height: 100%;
+  overflow-y: auto;
+}
+
+/* Sidebar scrollbar — subtle */
+.moderator-sidebar-wrapper ::-webkit-scrollbar {
+  width: 6px;
+}
+
+.moderator-sidebar-wrapper ::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.12);
+  border-radius: 6px;
+}
+
+/* =========================
+   MAIN AREA (WORKSPACE)
+========================= */
+
+.moderator-main {
+  flex: 1;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  /* This is the key separation */
+  background: #101419;
+
+  overflow: hidden;
+}
+
+/* =========================
+   CONTENT AREA (ONLY SCROLLS)
+========================= */
+
+.moderator-content {
+  flex: 1;
+
+  padding: 2.2rem 2.6rem;
+
+  background:
+    radial-gradient(
+      1000px 520px at 50% -20%,
+      rgba(46,204,113,0.04),
+      transparent 60%
+    ),
+    #101419;
+
+  overflow-y: auto;
+}
+
+/* =========================
+   CONTENT SCROLLBAR — CLEAN
+========================= */
+
+.moderator-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.moderator-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.moderator-content::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.14);
+  border-radius: 6px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1024px) {
+  .moderator-sidebar-wrapper {
+    width: 232px;
+  }
+
+  .moderator-content {
+    padding: 2rem;
+  }
+}

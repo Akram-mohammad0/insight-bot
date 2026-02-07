@@ -1,0 +1,131 @@
+/* ============================================================
+   PARTICIPANT DASHBOARD — EMERALD ALIGNMENT
+   Matching the moderator dashboard theme precisely.
+   ============================================================ */
+
+/*
+  INHERIT FROM ROOT/MODERATOR THEME
+  The user wants to remove the "blue tint" and match the moderator's "green tint".
+  By default, our :root variables (in meetings.css or index.css) are likely set to Emerald (#2ecc71).
+  So, we reset our local overrides to simply inherit or explicitly match that Emerald theme.
+*/
+
+.participant-dashboard {
+    /* Reset local overrides to inherit global/moderator defaults */
+    --bg-deep: #0b0f14;
+    --bg-surface: #101419;
+    --surface-2: #151921;
+    --border-soft: rgba(255, 255, 255, 0.06);
+
+    /* EMERALD GREEN (Matches Moderator) */
+    --accent: #2ecc71;
+    --accent-soft: rgba(46, 204, 113, 0.1);
+    --accent-hover: #36d980;
+
+    --text-main: #e5e7eb;
+    --text-muted: #9ca3af;
+    --text-faint: rgba(229, 231, 235, 0.45);
+}
+
+.participant-dashboard.mod-dashboard {
+    background: var(--bg-deep);
+    /* Ensure clean dark background, no blue tint */
+}
+
+/* Header */
+.participant-dashboard .mod-dashboard-header h1 {
+    /* Use standard text color or slight emerald gradient if desired, but kept clean for "no blue tint" */
+    color: var(--text-main);
+    background: none;
+    -webkit-text-fill-color: initial;
+}
+
+/* Stats Cards */
+.participant-dashboard .mod-stat-card-small {
+    background: var(--surface-2);
+    border: 1px solid var(--border-soft);
+    box-shadow: none;
+    /* Removed blue glow */
+    transition: all 0.2s ease;
+}
+
+.participant-dashboard .mod-stat-card-small:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 4px 12px rgba(46, 204, 113, 0.15);
+    /* Green glow on hover only */
+}
+
+.participant-dashboard .stat-icon {
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 8px;
+    border-radius: 12px;
+}
+
+/* Hero Section */
+.participant-dashboard .mod-card-welcome {
+    background: var(--surface-2);
+    /* Clean dark background */
+    border: 1px dashed var(--border-soft);
+    position: relative;
+    overflow: hidden;
+}
+
+.participant-dashboard .mod-card-welcome::before {
+    /* Optional: Subtle emerald glow or remove entirely for "clean" look. Removing to be safe on "remove tint". */
+    display: none;
+}
+
+.participant-dashboard .mod-btn-primary {
+    background: var(--accent);
+    color: #0b0f14;
+    /* Dark text on green */
+    box-shadow: none;
+}
+
+.participant-dashboard .mod-btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+}
+
+/* Insight Cards */
+.participant-dashboard .mod-insights-preview {
+    border-left: 4px solid var(--accent);
+    background: var(--surface-2);
+    border-radius: 12px;
+}
+
+.participant-dashboard .insight-block h4 {
+    color: var(--accent);
+}
+
+/* Badge */
+.participant-dashboard .badge-live {
+    background: rgba(46, 204, 113, 0.2);
+    color: #2ecc71;
+    border: 1px solid rgba(46, 204, 113, 0.3);
+}
+
+.participant-dashboard .mod-list-item-compact:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+}
+
+.participant-dashboard .mod-list-item {
+    background: var(--surface-2);
+    border: 1px solid var(--border-soft);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

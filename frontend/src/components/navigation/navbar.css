@@ -1,0 +1,248 @@
+/* =====================================================
+   NAVBAR 
+===================================================== */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  height: 78px;
+  padding: 0 3.4rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,0.04),
+      rgba(255,255,255,0.01)
+    ),
+    rgba(14,16,18,0.82);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+/* =====================================================
+   LOGO — TRUE LETTERBOXD WORDMARK
+===================================================== */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.logo-mark {
+  position: relative;
+  width: 2px;
+  height: 26px;
+  background: var(--accent);
+}
+
+.logo-mark .pulse-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* EXACT LETTERBOXD FEEL */
+.logo-text {
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Helvetica,
+    Arial,
+    sans-serif;
+
+  font-size: 1.99rem;
+  font-weight: 700;          /* NOT 800 */
+  letter-spacing: -0.015em; /* tighter */
+  color: #ffffff;
+}
+
+/* =====================================================
+   NAV LINKS 
+===================================================== */
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.navbar button {
+  background: none;
+  border: none;
+  padding: 0;
+
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Helvetica,
+    Arial,
+    sans-serif;
+
+  font-size: 0.90rem;
+  font-weight: 600;          /* THIS IS KEY */
+  letter-spacing: 0.12em;   /* NOT WIDE */
+  text-transform: uppercase;
+
+  color: rgba(255,255,255,0.82);
+  cursor: pointer;
+}
+
+.navbar button:hover {
+  color: #ffffff;
+}
+
+/* Primary action stays subtle */
+.navbar .primary-action {
+  color: #ffffff;
+}
+
+/* =====================================================
+   MENU TOGGLE — OPTICALLY CENTERED (FIXED)
+===================================================== */
+
+.menu-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.menu-toggle {
+  width: 22px;
+  height: 22px; /* match visual balance */
+  position: relative;
+
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-toggle::before,
+.menu-toggle::after {
+  content: "";
+  position: absolute;
+
+  width: 22px;
+  height: 2px;
+  background: rgba(255,255,255,0.9);
+
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* perfectly centered lines */
+.menu-toggle::before {
+  transform: translateY(-5px);
+}
+
+.menu-toggle::after {
+  transform: translateY(5px);
+}
+
+/* open state */
+.menu-toggle.open::before {
+  transform: rotate(45deg);
+}
+
+.menu-toggle.open::after {
+  transform: rotate(-45deg);
+}
+
+/* =====================================================
+   DROPDOWN — SAME TYPOGRAPHY
+===================================================== */
+
+.dropdown {
+  position: absolute;
+  top: 140%;
+  right: 0;
+
+  min-width: 220px;
+  background: rgba(18,20,22,0.96);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.menu-wrapper.open .dropdown {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.dropdown span {
+  display: block;
+  padding: 1rem 1.6rem;
+
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Helvetica,
+    Arial,
+    sans-serif;
+
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  color: rgba(255,255,255,0.9);
+  cursor: pointer;
+}
+
+.dropdown span:hover {
+  background: rgba(255,255,255,0.06);
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 640px) {
+  .navbar {
+    height: 66px;
+    padding: 0 1.8rem;
+  }
+
+  .logo-text {
+    font-size: 1.2rem;
+  }
+
+  .nav-right {
+    gap: 1.8rem;
+  }
+}

@@ -1,0 +1,42 @@
+/* ============================================================
+   PARTICIPANT SIDEBAR — EMERALD ALIGNMENT
+   Matches the moderator sidebar standard.
+   ============================================================ */
+
+.participant-sidebar {
+    /* Standard border, no blue tint */
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    /* var(--border-soft) */
+}
+
+/* User Profile / Logo Area */
+.participant-sidebar .mod-brand-logo {
+    /* Use standard text color or emerald accent if desired */
+    color: #e5e7eb;
+    background: none;
+    -webkit-text-fill-color: initial;
+}
+
+/* Role Badge */
+.participant-sidebar .mod-role-pill {
+    background: rgba(46, 204, 113, 0.1);
+    color: #2ecc71;
+    border: 1px solid rgba(46, 204, 113, 0.2);
+}
+
+/* Navigation Links */
+.participant-sidebar .sidebar-nav a.active {
+    background: rgba(46, 204, 113, 0.1);
+    color: #fff;
+    border-left: 3px solid #2ecc71;
+    /* Emerald */
+}
+
+.participant-sidebar .sidebar-nav a.active svg {
+    color: #2ecc71;
+}
+
+.participant-sidebar .sidebar-nav a:hover {
+    background: rgba(46, 204, 113, 0.05);
+    color: #fff;
+}

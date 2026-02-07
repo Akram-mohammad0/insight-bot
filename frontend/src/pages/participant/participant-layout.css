@@ -1,0 +1,101 @@
+/* ============================================================
+   PARTICIPANT LAYOUT — STRUCTURAL CANVAS
+   Dark Navigation • Light Charcoal Workspace
+============================================================ */
+
+/* =========================
+   ROOT LAYOUT
+============================================================ */
+.participant-layout {
+    height: 100vh;
+    display: flex;
+    background: #0b0f14;
+    overflow: hidden;
+}
+
+/* =========================
+   SIDEBAR WRAPPER (FIXED)
+============================================================ */
+.participant-sidebar-wrapper {
+    width: 272px;
+    /* match sidebar width */
+    height: 100vh;
+    flex-shrink: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #0b0f14;
+    overflow: hidden;
+}
+
+/* Sidebar scrollbar — subtle */
+.participant-sidebar-wrapper ::-webkit-scrollbar {
+    width: 6px;
+}
+
+.participant-sidebar-wrapper ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+}
+
+/* =========================
+   MAIN AREA (WORKSPACE)
+============================================================ */
+.participant-main {
+    flex: 1;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #101419;
+
+    overflow: hidden;
+}
+
+/* =========================
+   CONTENT AREA (ONLY SCROLLS)
+============================================================ */
+.participant-content {
+    flex: 1;
+
+    padding: 2.2rem 2.6rem;
+
+    background:
+        radial-gradient(1000px 520px at 50% -20%,
+            rgba(46, 204, 113, 0.04),
+            transparent 60%),
+        #101419;
+
+    overflow-y: auto;
+}
+
+/* =========================
+   CONTENT SCROLLBAR — CLEAN
+============================================================ */
+.participant-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.participant-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.participant-content::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
+}
+
+/* =========================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 1024px) {
+    .participant-sidebar-wrapper {
+        width: 232px;
+    }
+
+    .participant-content {
+        padding: 2rem;
+    }
+}
